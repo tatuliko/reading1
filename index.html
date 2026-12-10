@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>კითხვის კუნძული</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  background: #e8f5e9;
+  color: #294b3b;
+}
+
+header {
+  background: #ffffff;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 12px #00000012;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #23865a;
+}
+
+.stats {
+  display: flex;
+  gap: 18px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px;
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.welcome h1 {
+  color: #237c54;
+}
+
+.island {
+  min-height: 490px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 35px;
+  background:
+    radial-gradient(ellipse at center, #a5e6a1 0%, #68c77d 55%, #319c72 100%);
+  border: 8px solid #ffffff;
+  box-shadow: 0 8px 25px #00000020;
+}
+
+.island::before,
+.island::after {
+  content: "☁️";
+  position: absolute;
+  font-size: 55px;
+}
+
+.island::before {
+  top: 20px;
+  left: 12%;
+}
+
+.island::after {
+  top: 60px;
+  right: 10%;
+}
+
+.path {
+  position: absolute;
+  width: 70%;
+  height: 150px;
+  border-bottom: 12px dashed #e7c78a;
+  border-radius: 50%;
+  top: 200px;
+  left: 15%;
+  transform: rotate(-10deg);
+}
+
+.location {
+  position: absolute;
+  border: none;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 14px;
+  min-width: 120px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  box-shadow: 0 5px 10px #00000020;
+  transition: .2s;
+  z-index: 2;
+}
+
+.location:hover {
+  transform: scale(1.1);
+  background: #fff5cc;
+}
+
+.location span {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.library { top: 22%; left: 12%; }
+.forest { top: 18%; right: 12%; }
+.castle { bottom: 15%; left: 17%; }
+.cave { bottom: 15%; right: 15%; }
+
+.avatar {
+  position: absolute;
+  top: 48%;
+  left: 46%;
+  font-size: 48px;
+  z-index: 5;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.avatar:active {
+  cursor: grabbing;
+}
+
+.bubu {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 5px 20px #00000025;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 50px;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.bubu-message {
+  position: fixed;
+  bottom: 120px;
+  right: 20px;
+  background: white;
+  padding: 18px;
+  border-radius: 20px;
+  width: 240px;
+  box-shadow: 0 5px 20px #00000020;
+  display: none;
+  z-index: 10;
+}
+
+button {
+  font-family: inherit;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #00000070;
+  z-index: 20;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 25px;
+  padding: 28px;
+  width: min(650px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  border: none;
+  background: #f1f1f1;
+  border-radius: 50%;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.book-page {
+  background: #fffaf0;
+  border: 2px solid #eadbb9;
+  border-radius: 15px;
+  padding: 25px;
+  line-height: 1.9;
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+.action-button {
+  background: #23865a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 5px;
+}
+
+.action-button:hover {
+  background: #176b45;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 14px;
+  border: 2px solid #dceadd;
+  border-radius: 12px;
+  background: #f7fff8;
+  cursor: pointer;
+  text-align: left;
+  font-size: 16px;
+}
+
+.answer:hover {
+  border-color: #23865a;
+}
+
+.feedback {
+  margin: 15px 0;
+  font-weight: bold;
+  min-height: 25px;
+}
+
+@media(max-width:600px) {
+  main { padding: 12px; }
+  .island { min-height: 550px; }
+  .location { min-width: 95px; padding: 9px; font-size: 12px; }
+  .location span { font-size: 26px; }
+  .library { left: 4%; }
+  .forest { right: 4%; }
+  .castle { left: 4%; }
+  .cave { right: 4%; }
+  .avatar { left: 44%; top: 48%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🏝️ კითხვის კუნძული</div>
+  <div class="stats">
+    <span>⭐ ქულები: <b id="points">0</b></span>
+    <span>🏆 ჯილდოები: <b id="awards">0</b></span>
+  </div>
+</header>
+
+<main>
+  <section class="welcome">
+    <h1>მოგესალმები კითხვის კუნძულზე!</h1>
+    <p>შეისწავლე კუნძული, წაიკითხე ზღაპრები და შეასრულე საინტერესო მისიები.</p>
+  </section>
+
+  <section class="island" id="island">
+    <div class="path"></div>
+
+    <button class="location library" onclick="openBook()">
+      <span>📚</span>
+      ზღაპრების სახლი
+    </button>
+
+    <button class="location forest" onclick="openActivity()">
+      <span>🌳</span>
+      ჯადოსნური ტყე
+    </button>
+
+    <button class="location castle" onclick="openMission()">
+      <span>🏰</span>
+      დავალებების სასახლე
+    </button>
+
+    <button class="location cave" onclick="openRewards()">
+      <span>💎</span>
+      განძის გამოქვაბული
+    </button>
+
+    <div class="avatar" id="avatar" title="გადაადგილე ავატარი">🧒</div>
+  </section>
+</main>
+
+<div class="bubu" onclick="toggleBubu()">🦉</div>
+
+<div class="bubu-message" id="bubuMessage">
+  <b>გამარჯობა! მე ბუბუ ვარ! 🦉</b>
+  <p id="bubuText">მზად ხარ კუნძულის შესასწავლად? დაიწყე ზღაპრების სახლიდან!</p>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+let points = 0;
+let awards = 0;
+let bookFinished = false;
+let activityFinished = false;
+let missionFinished = false;
+let currentQuestion = 0;
+
+const questions = [
+  {
+    question: "რატომ ეხმარებოდა პატარა ბიჭი ჩიტს?",
+    answers: [
+      "იმიტომ, რომ ჩიტს დახმარება სჭირდებოდა",
+      "იმიტომ, რომ ჩიტი მის სათამაშოს ჰგავდა",
+      "იმიტომ, რომ ჩიტის შეშინება უნდოდა"
+    ],
+    correct: 0,
+    hint: "გაიხსენე, როგორ მოექცა ბიჭი ჩიტს."
+  },
+  {
+    question: "რას გვასწავლის ეს ამბავი?",
+    answers: [
+      "სხვების დახმარებას",
+      "ბუნების დაზიანებას",
+      "მეგობრების უგულებელყოფას"
+    ],
+    correct: 0,
+    hint: "დაფიქრდი, რა კარგი საქციელი ჩაიდინა პერსონაჟმა."
+  }
+];
+
+function updateStats() {
+  document.getElementById("points").textContent = points;
+  document.getElementById("awards").textContent = awards;
+}
+
+function showModal(content) {
+  document.getElementById("modalBody").innerHTML = content;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function openBook() {
+  showModal(`
+    <h2>📚 ზღაპრების სახლი</h2>
+    <p>აირჩიე შენი პირველი საკითხავი ისტორია.</p>
+    <div class="book-page">
+      <h3>პატარა ბიჭი და ჩიტი</h3>
+      ერთხელ პატარა ბიჭმა ბაღში პატარა ჩიტი დაინახა.
+      ჩიტს ფრენა უჭირდა და დახმარება სჭირდებოდა.
+      ბიჭმა ფრთხილად მიუახლოვდა მას და წყალი მიუტანა.
+      შემდეგ ჩიტი ხის ტოტზე დასვა და დაელოდა,
+      სანამ ძალას მოიკრებდა.
+      ცოტა ხანში ჩიტმა ფრთები გაშალა და ცაში აფრინდა.
+      ბიჭი ბედნიერი იყო, რადგან პატარა მეგობარს დაეხმარა.
+    </div>
+    <button class="action-button" onclick="finishBook()">
+      წავიკითხე ✓
+    </button>
+  `);
+}
+
+function finishBook() {
+  if (!bookFinished) {
+    points += 10;
+    bookFinished = true;
+    updateStats();
+  }
+
+  currentQuestion = 0;
+  closeModal();
+  openActivity();
+}
+
+function openActivity() {
+  showModal(`
+    <h2>🌳 ჯადოსნური ტყე</h2>
+    <p>უპასუხე კითხვებს წაკითხული ტექსტის მიხედვით.</p>
+    <div id="questionArea"></div>
+  `);
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[currentQuestion];
+
+  document.getElementById("questionArea").innerHTML = `
+    <h3>${q.question}</h3>
+    ${q.answers.map((answer, i) => `
+      <button class="answer" onclick="checkAnswer(${i})">
+        ${answer}
+      </button>
+    `).join("")}
+    <div class="feedback" id="feedback"></div>
+  `;
+}
+
+function checkAnswer(index) {
+  const q = questions[currentQuestion];
+  const feedback = document.getElementById("feedback");
+
+  if (index === q.correct) {
+    feedback.textContent = "სწორია! ყოჩაღ! ⭐";
+    feedback.style.color = "green";
+
+    setTimeout(() => {
+      points += 10;
+      updateStats();
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        if (!activityFinished) {
+          awards++;
+          activityFinished = true;
+          updateStats();
+        }
+
+        document.getElementById("questionArea").innerHTML = `
+          <h3>🎉 შესანიშნავია!</h3>
+          <p>ყველა კითხვას სწორად უპასუხე!</p>
+          <p>მიიღე ჯილდო!</p>
+        `;
+      }
+    }, 800);
+
+  } else {
+    feedback.textContent = "კიდევ სცადე! 💚 " + q.hint;
+    feedback.style.color = "#d17a20";
+  }
+}
+
+function openMission() {
+  showModal(`
+    <h2>🏰 დავალებების სასახლე</h2>
+    <p>შენი მისიაა, დაფიქრდე და დაასრულო წინადადება:</p>
+    <div class="book-page">
+      კარგი მეგობარი ის არის, ვინც...
+    </div>
+    <button class="action-button" onclick="completeMission()">
+      მისია შევასრულე!
+    </button>
+  `);
+}
+
+function completeMission() {
+  if (!missionFinished) {
+    points += 15;
+    awards++;
+    missionFinished = true;
+    updateStats();
+  }
+
+  showModal(`
+    <h2>🏆 მისია შესრულებულია!</h2>
+    <p>შენ წარმატებით დაასრულე დავალება!</p>
+    <p>ბუბუ ამაყობს შენით! 🦉</p>
+  `);
+}
+
+function openRewards() {
+  showModal(`
+    <h2>💎 განძის გამოქვაბული</h2>
+    <p>აქ ინახება შენი მიღწევები!</p>
+    <h3>⭐ ქულები: ${points}</h3>
+    <h3>🏆 ჯილდოები: ${awards}</h3>
+    <p>გააგრძელე კითხვა და შეაგროვე მეტი ჯილდო!</p>
+  `);
+}
+
+function toggleBubu() {
+  const message = document.getElementById("bubuMessage");
+  message.style.display =
+    message.style.display === "block" ? "none" : "block";
+}
+
+// ავატარის გადაადგილება მაუსით ან შეხებით
+const avatar = document.getElementById("avatar");
+const island = document.getElementById("island");
+
+let dragging = false;
+
+avatar.addEventListener("pointerdown", (e) => {
+  dragging = true;
+  avatar.setPointerCapture(e.pointerId);
+});
+
+avatar.addEventListener("pointermove", (e) => {
+  if (!dragging) return;
+
+  const rect = island.getBoundingClientRect();
+
+  let x = e.clientX - rect.left - avatar.offsetWidth / 2;
+  let y = e.clientY - rect.top - avatar.offsetHeight / 2;
+
+  x = Math.max(0, Math.min(x, rect.width - avatar.offsetWidth));
+  y = Math.max(0, Math.min(y, rect.height - avatar.offsetHeight));
+
+  avatar.style.left = x + "px";
+  avatar.style.top = y + "px";
+});
+
+avatar.addEventListener("pointerup", () => {
+  dragging = false;
+});
+
+updateStats();
+</script>
+
+</body>
+</html>
